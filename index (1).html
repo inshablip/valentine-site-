@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Sarfaraz ❤️</title>
+
+  <style>
+    :root{
+      --bg:#0b0b10;
+      --card:#141421;
+      --text:#f5f5ff;
+      --muted:#c7c7dd;
+      --red:#ff2d55;
+      --pink:#ff4d8d;
+      --glow: 0 0 25px rgba(255,45,85,.35);
+    }
+
+    *{box-sizing:border-box; margin:0; padding:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;}
+    body{
+      background: radial-gradient(circle at top, rgba(255,45,85,.12), transparent 55%),
+                  radial-gradient(circle at bottom, rgba(255,77,141,.10), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      min-height:100vh;
+      padding:18px;
+      overflow-x:hidden;
+    }
+
+    .wrap{max-width:820px; margin:auto;}
+
+    .hero{
+      padding:18px 16px;
+      border-radius:22px;
+      background: linear-gradient(135deg, rgba(255,45,85,.14), rgba(20,20,33,.85));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow: var(--glow);
+    }
+
+    .tag{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(255,45,85,.12);
+      border:1px solid rgba(255,45,85,.35);
+      color:#ffd1dd;
+      font-size:13px;
+      margin-bottom:10px;
+    }
+
+    h1{font-size:28px; margin-bottom:8px;}
+    h2{font-size:18px; margin-bottom:10px; color:#ffe6ee;}
+    p{color:var(--muted); line-height:1.6; font-size:15px;}
+
+    .grid{margin-top:14px; display:grid; grid-template-columns:1fr; gap:12px;}
+
+    .card{
+      background: rgba(20,20,33,.78);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:22px;
+      padding:16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    .btnRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+
+    button{
+      border:none;
+      padding:12px 14px;
+      border-radius:16px;
+      font-weight:700;
+      cursor:pointer;
+      font-size:14px;
+      transition:.2s;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .primary{
+      background: linear-gradient(135deg, var(--red), var(--pink));
+      color:white;
+      box-shadow: var(--glow);
+    }
+
+    .ghost{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color: var(--text);
+    }
+
+    .pill{
+      padding:12px;
+      border-radius:16px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      margin-top:10px;
+      color:#f2f2ff;
+      line-height:1.6;
+    }
+
+    .timeline{display:grid; gap:10px; margin-top:10px;}
+    .timeItem{
+      padding:12px;
+      border-radius:16px;
+      background: rgba(255,45,85,.08);
+      border:1px solid rgba(255,45,85,.18);
+    }
+    .timeItem b{color:#ffd1dd;}
+
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .ph{
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.04);
+      height:150px;
+      position:relative;
+    }
+    .ph img{width:100%; height:100%; object-fit:cover; display:block;}
+    .ph span{
+      position:absolute;
+      inset:auto 10px 10px 10px;
+      background: rgba(0,0,0,.45);
+      border:1px solid rgba(255,255,255,.10);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      color:#fff;
+    }
+
+    /* Password Screen */
+    .lock{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.78);
+      display:grid;
+      place-items:center;
+      padding:18px;
+      z-index:999;
+      backdrop-filter: blur(8px);
+    }
+
+    .lockBox{
+      width:min(520px, 100%);
+      border-radius:24px;
+      padding:18px;
+      background: rgba(20,20,33,.95);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: 0 30px 60px rgba(0,0,0,.6);
+      text-align:center;
+    }
+
+    .lockBox h3{font-size:20px; margin-bottom:8px;}
+    input{
+      width:100%;
+      margin-top:10px;
+      padding:14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      color:#fff;
+      outline:none;
+      font-size:15px;
+    }
+
+    .error{margin-top:10px; color:#ffb3c6; font-weight:600;}
+
+    /* Proposal */
+    .proposal{
+      text-align:center;
+      padding:18px;
+      border-radius:22px;
+      background: linear-gradient(135deg, rgba(255,45,85,.18), rgba(20,20,33,.85));
+      border:1px solid rgba(255,45,85,.25);
+      box-shadow: var(--glow);
+      margin-top:12px;
+    }
+
+    .yesno{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin-top:14px;
+      flex-wrap:wrap;
+    }
+
+    .yes{
+      background: linear-gradient(135deg, #2dff8f, #00c46a);
+      color:#05150c;
+      box-shadow: 0 0 25px rgba(45,255,143,.25);
+    }
+
+    .no{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      color:#fff;
+    }
+
+    footer{
+      margin-top:14px;
+      text-align:center;
+      color: rgba(255,255,255,.55);
+      font-size:12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Password Lock Screen -->
+  <div class="lock" id="lockScreen">
+    <div class="lockBox">
+      <div class="tag">🔐 Private Love Page</div>
+      <h3>Enter Password 💘</h3>
+      <p>Only Sarfaraz can open this 😌</p>
+
+      <input id="passInput" type="password" placeholder="Type password..." />
+      <div class="btnRow" style="justify-content:center;">
+        <button class="primary" onclick="checkPass()">Unlock ❤️</button>
+      </div>
+
+      <div class="error" id="err"></div>
+      <p style="margin-top:10px; font-size:13px; opacity:.8;">
+        Hint: sarfaraz17
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap" id="mainSite" style="display:none;">
+    <div class="hero">
+      <div class="tag">❤️ For Sarfaraz</div>
+      <h1>Happy Valentine’s Day, Sarfaraz 💘</h1>
+
+      <p id="typeText" style="margin-top:10px; font-size:16px; color:#ffd1dd; font-weight:700;"></p>
+
+      <p style="margin-top:10px;">
+        This website is a small piece of my heart — just for you.
+        Scroll slowly… I hid surprises inside 😭✨
+      </p>
+
+      <div class="btnRow">
+        <button class="primary" onclick="toggleMusic()">🎶 Play / Pause Music</button>
+        <button class="ghost" onclick="confetti()">💥 Celebration</button>
+      </div>
+
+      <div class="btnRow">
+        <button class="ghost" onclick="openArijit('tumhiho')">🎧 Tum Hi Ho</button>
+        <button class="ghost" onclick="openArijit('raabta')">🎶 Raabta</button>
+        <button class="ghost" onclick="openArijit('agartum')">💞 Agar Tum Saath Ho</button>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <!-- Valentine Proposal (auto open) -->
+      <div class="proposal" id="valentineBox">
+        <h2>💘 Will you be my Valentine?</h2>
+        <p style="font-size:20px; margin-top:8px;">
+          Sarfaraz… will you be my Valentine? 😭❤️
+        </p>
+
+        <div class="yesno">
+          <button class="yes" onclick="valentineYes()">YES bbuuuu 😭💘</button>
+          <button class="no" id="valNoBtn" onclick="valentineNo()">NO 😒</button>
+        </div>
+
+        <p id="valMsg" style="margin-top:12px;"></p>
+      </div>
+
+      <div class="card">
+        <h2>🌙 Love Letter</h2>
+        <p>
+          Hey Sarfaraz…<br><br>
+          You feel like home to me.  
+          You make my heart calm… and my life beautiful.<br><br>
+          Thank you for loving me, understanding me, and staying with me.  
+          I’m not perfect… but I promise I’ll always choose you.<br><br>
+          Yours forever, <b>bbuuuu</b> 😭❤️
+        </p>
+      </div>
+
+      <div class="card"> </div>
+            <span>Smile 😭❤️</span>
+          </div>
+          <div class="ph">
+            <img src="https://images.unsplash.com/photo-1520975661595-6453be3f7070?q=80&w=900&auto=format&fit=crop" alt="">
+            <span>Memories</span>
+          </div>
+          <div class="ph">
+            <span>Forever</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🗓️ Timeline</h2>
+        <div class="timeline">
+          <div class="timeItem"><b>✨ Special Date:</b> 17 December</div>
+          <div class="timeItem"><b>💗 The Day You Became Mine:</b> 17 December</div>
+          <div class="timeItem"><b>🤍 Forever Promise:</b> Always you.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🥺 Reasons I Love You</h2>
+        <div class="pill">1) You make me feel safe.</div>
+        <div class="pill">2) Your voice is my comfort.</div>
+        <div class="pill">3) You handle me even when I’m moody 😭</div>
+        <div class="pill">4) You respect me and my heart.</div>
+        <div class="pill">5) You are my favorite person forever.</div>
+      </div>
+
+      <div class="card">
+        <h2>🖤 Emotional Quotes</h2>
+        <div class="pill">“Home isn’t a place. It’s you, Sarfaraz.” 🌙</div>
+        <div class="pill">“I don’t need perfect love… I just need you.” 🤍</div>
+        <div class="pill">“My heart calms down when I hear your voice.” 🥺</div>
+        <div class="pill">“I’ll choose you in every lifetime.” 🌹</div>
+        <div class="pill">“17 December isn’t just a date… it’s my favorite memory.” 😭❤️</div>
+      </div>
+
+      <div class="card">
+        <h2>🎁 Surprise</h2>
+        <p>Click karo 😭❤️</p>
+        <div class="btnRow">
+          <button class="primary" onclick="surprise()">✨ Surprise</button>
+        </div>
+        <p id="surpriseText" style="margin-top:10px;"></p>
+      </div>
+
+      <!-- Marriage Proposal (last me) -->
+      <div class="proposal" id="marryBox" style="display:none;">
+        <h2>💍 Will you marry me?</h2>
+        <p style="font-size:20px; margin-top:8px;">
+          Sarfaraz… will you marry me? 😭💍❤️
+        </p>
+
+        <div class="yesno">
+          <button class="yes" onclick="marryYes()">YES FOREVER 💍😭</button>
+          <button class="no" id="marryNoBtn" onclick="marryNo()">NO 😒</button>
+        </div>
+
+        <p id="marryMsg" style="margin-top:12px;"></p>
+      </div>
+
+    </div>
+
+    <footer>
+      Made with ❤️ by bbuuuu for Sarfaraz.
+    </footer>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="song" loop>
+    <!-- Copyright free music (safe) -->
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const PASSWORD = "sarfaraz17";
+
+    function checkPass(){
+      const val = document.getElementById("passInput").value.trim();
+      if(val === PASSWORD){
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainSite").style.display = "block";
+
+        startTyping();
+        toggleMusic(true);
+      }else{
+        document.getElementById("err").innerText = "Wrong password 😒 Try again!";
+      }
+    }
+
+    // Music
+    function toggleMusic(auto=false){
+      const song = document.getElementById("song");
+      if(song.paused){
+        song.play().catch(()=>{});
+        if(!auto) alert("🎶 Music ON (volume low rakhna 😌)");
+      }else{
+        song.pause();
+        if(!auto) alert("🎶 Music OFF");
+      }
+    }
+
+    // Arijit buttons
+    function openArijit(type){
+      let url = "";
+      if(type === "tumhiho") url = "https://www.youtube.com/results?search_query=Tum+Hi+Ho+Arijit+Singh";
+      if(type === "raabta") url = "https://www.youtube.com/results?search_query=Raabta+Arijit+Singh";
+      if(type === "agartum") url = "https://www.youtube.com/results?search_query=Agar+Tum+Saath+Ho+Arijit+Singh";
+      window.open(url, "_blank");
+    }
+
+    // Typing animation
+    const typingLines = [
+      "Sarfaraz… I love you. ❤️",
+      "You are my peace. 🌙",
+      "You are my forever. 💍",
+      "Yours always — bbuuuu 😭💘"
+    ];
+
+    let lineIndex = 0;
+    let charIndex = 0;
+
+    function startTyping(){
+      const el = document.getElementById("typeText");
+      el.innerText = "";
+
+      function type(){
+        if(lineIndex >= typingLines.length){
+          lineIndex = 0;
+          charIndex = 0;
+          setTimeout(()=>{ el.innerText=""; type(); }, 900);
+          return;
+        }
+
+        const current = typingLines[lineIndex];
+
+        if(charIndex < current.length){
+          el.innerText += current.charAt(charIndex);
+          charIndex++;
+          setTimeout(type, 55);
+        }else{
+          setTimeout(()=>{
+            lineIndex++;
+            charIndex = 0;
+            el.innerText = "";
+            type();
+          }, 900);
+        }
+      }
+      type();
+    }
+
+    // Surprise
+    function surprise(){
+      const msgs = [
+        "Sarfaraz, you’re my favorite part of every day. ❤️",
+        "I love you more than I show. 😭💘",
+        "You + Me = My peace. 🌙",
+        "I don’t want perfect… I want YOU. 🤍",
+        "You are my forever person. 💍"
+      ];
+      const pick = msgs[Math.floor(Math.random()*msgs.length)];
+      document.getElementById("surpriseText").innerText = pick;
+    }
+
+    // Valentine proposal
+    function valentineYes(){
+      document.getElementById("valMsg").innerHTML =
+        "AAAAA 😭❤️ My Valentine!! <br><br> Now scroll down… I have one more question 💍✨";
+      confetti();
+
+      setTimeout(()=>{
+        document.getElementById("marryBox").style.display = "block";
+        document.getElementById("marryBox").scrollIntoView({behavior:"smooth"});
+      }, 1400);
+    }
+
+    function valentineNo(){
+      document.getElementById("valMsg").innerText = "😒 Wrong answer... try again.";
+      moveBtn("valNoBtn");
+    }
+
+    // Marriage proposal
+    function marryYes(){
+      document.getElementById("marryMsg").innerHTML =
+        "😭💍❤️ YESSSS!! I LOVE YOU SARFARAZ!! <br><br> Forever yours — bbuuuu 💘";
+      confetti();
+    }
+
+    function marryNo(){
+      document.getElementById("marryMsg").innerText = "😒 No option available... try again.";
+      moveBtn("marryNoBtn");
+    }
+
+    // Move NO button
+    function moveBtn(id){
+      const btn = document.getElementById(id);
+      const x = Math.floor(Math.random()*160) - 80;
+      const y = Math.floor(Math.random()*120) - 60;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    // Hearts celebration
+    function confetti(){
+      for(let i=0;i<18;i++){
+        const h = document.createElement("div");
+        h.innerText = "❤️";
+        h.style.position = "fixed";
+        h.style.left = Math.random()*100 + "vw";
+        h.style.top = "-20px";
+        h.style.fontSize = (Math.random()*18+16) + "px";
+        h.style.opacity = Math.random();
+        h.style.zIndex = 999;
+        h.style.transition = "transform 2.2s linear, opacity 2.2s";
+        document.body.appendChild(h);
+
+        setTimeout(()=>{
+          h.style.transform = `translateY(${window.innerHeight+80}px) rotate(${Math.random()*360}deg)`;
+          h.style.opacity = 0;
+        }, 20);
+
+        setTimeout(()=>h.remove(), 2400);
+      }
+    }
+  </script>
+</body>
+</html>
